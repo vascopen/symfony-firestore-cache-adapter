@@ -1,0 +1,20 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
+parameters:
+    level: 9
+    paths:
+        - src
+        - tests
+
+    ignoreErrors:
+        # Allow unserialize() return value to be false
+        - '#Call to function unserialize\(\) with incorrect type#'
+
+        # Firestore SDK may return mixed types
+        - '#Method .+::data\(\) invoked with .+ parameter.+#'
+
+    checkMissingIterableValueType: true
+    checkGenericClassInNonGenericObjectType: true
+    reportUnmatchedIgnoredErrors: false
